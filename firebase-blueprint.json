@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "Folder": {
+      "title": "Folder",
+      "description": "User folders to organize notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique folder ID" },
+        "name": { "type": "string", "description": "Folder display name" },
+        "user_id": { "type": "string", "description": "Owner user ID" }
+      },
+      "required": ["id", "name", "user_id"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "A study note, audio track reference, or PDF annotation carrier",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique note ID" },
+        "title": { "type": "string", "description": "Title of the note" },
+        "content": { "type": "string", "description": "Rich content or description of the note" },
+        "type": { "type": "string", "enum": ["text", "audio", "pdf"], "description": "Type of the notes content" },
+        "folder_id": { "type": "string", "description": "ID of parent folder if any" },
+        "file_url": { "type": "string", "description": "URL of the attached note file" },
+        "created_at": { "type": "string", "description": "Timestamp of creation" },
+        "user_id": { "type": "string", "description": "Owner user ID" }
+      },
+      "required": ["id", "title", "content", "type", "created_at", "user_id"]
+    },
+    "PdfAnnotation": {
+      "title": "PdfAnnotation",
+      "description": "User annotations and study notes scribbled directly on a PDF page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique composite identifier" },
+        "pdf_url": { "type": "string", "description": "The annotated PDF URL" },
+        "page_number": { "type": "number", "description": "Page number whish holds these drawings" },
+        "canvas_json": { "type": "object", "description": "Drawing canvas vector layers representation" },
+        "comments_json": { "type": "array", "description": "Inline page comments index list" },
+        "updated_at": { "type": "string", "description": "Timestamp of modification" },
+        "user_id": { "type": "string", "description": "Annotator user ID" }
+      },
+      "required": ["id", "pdf_url", "page_number", "canvas_json", "comments_json", "updated_at", "user_id"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Important alert or in-app notification context payload",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique notification ID" },
+        "title": { "type": "string", "description": "Brief system or action title" },
+        "message": { "type": "string", "description": "Comprehensive feedback or tip text" },
+        "type": { "type": "string", "enum": ["system", "update", "task", "achievement"], "description": "Core notification category" },
+        "created_at": { "type": "string", "description": "Creation timestamp" },
+        "read": { "type": "boolean", "description": "Notification read state indicator" },
+        "user_id": { "type": "string", "description": "Owner Uid reference" }
+      },
+      "required": ["id", "title", "message", "type", "created_at", "read", "user_id"]
+    },
+    "NotificationPreference": {
+      "title": "NotificationPreference",
+      "description": "Preferences profile for customizable in-app warning messages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "User ID identifier equivalent to preferences profile path" },
+        "system_updates": { "type": "boolean", "description": "Toggle system and software notifications" },
+        "task_reminders": { "type": "boolean", "description": "Toggle task and scheduling reminders" },
+        "study_achievements": { "type": "boolean", "description": "Toggle milestone and batch success medals" },
+        "vibe_activity": { "type": "boolean", "description": "Toggle ambient work session activity alerts" },
+        "user_id": { "type": "string", "description": "Owner Uid reference" }
+      },
+      "required": ["id", "system_updates", "task_reminders", "study_achievements", "vibe_activity", "user_id"]
+    }
+  },
+  "firestore": {
+    "folders/{folderId}": {
+      "schema": "Folder",
+      "description": "User folders"
+    },
+    "notes/{noteId}": {
+      "schema": "Note",
+      "description": "Individual study notes sync paths"
+    },
+    "pdf_annotations/{annotationId}": {
+      "schema": "PdfAnnotation",
+      "description": "PDF drawlayers state annotations"
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "In-app alerts index"
+    },
+    "notification_preferences/{preferencesId}": {
+      "schema": "NotificationPreference",
+      "description": "Custom user notification preferences profile"
+    }
+  }
+}
